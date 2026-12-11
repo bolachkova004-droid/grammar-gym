@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grammar Gym — тренажёры A1–A2</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#7a824f;--olive-d:#666e41;--olive-dd:#545b35;--pink:#d49b99;--pink-l:#ecc5c2;--white:#fffbfb;--ok:#6f8a4a;--bad:#c97c79}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--olive);color:var(--white);font-family:Archivo,system-ui,sans-serif}
+body{min-height:100vh;padding:0 0 40px}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px}
+header{text-align:center;padding:22px 0 8px;position:relative}
+.logo{font-weight:900;font-size:54px;letter-spacing:-2px;line-height:.9}
+.logo span{font-family:'Mrs Saint Delafield',cursive;font-weight:400;color:var(--pink-l);font-size:58px;letter-spacing:0;margin-left:4px}
+.tag{font-size:13px;opacity:.85;margin-top:8px}
+.lv{display:flex;gap:8px;margin:18px 0 14px}
+.lv button{flex:1;border:1.5px solid var(--white);background:transparent;color:var(--white);border-radius:999px;padding:10px;font:800 14px Archivo,system-ui,sans-serif;letter-spacing:.06em}
+.lv button.on{background:var(--white);color:var(--olive-dd)}
+.card{background:var(--white);color:var(--olive-dd);border-radius:22px;padding:16px 16px 14px;margin:0 0 12px}
+.topic{display:flex;align-items:center;gap:12px;cursor:pointer}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--pink-l);display:grid;place-items:center;font-weight:900}
+.topic h3{margin:0;font-size:16px}
+.topic p{margin:3px 0 0;font-size:13px;opacity:.75}
+.stars{margin-left:auto;flex:none;font-size:13px;color:var(--pink);letter-spacing:1px}
+.back{background:none;border:0;color:var(--white);font:600 14px Archivo,system-ui,sans-serif;padding:6px 0;opacity:.9}
+h2{font-size:24px;margin:8px 0 4px;line-height:1.15}
+.sub{font-family:'Mrs Saint Delafield',cursive;font-size:30px;color:var(--pink);margin:-4px 0 6px}
+.rule{font-size:15px;line-height:1.5}
+.rule b{color:var(--olive-dd)}
+.rule .ex{background:rgba(84,91,53,.08);border-radius:12px;padding:9px 12px;margin:8px 0;font-size:14px}
+.rule .ex i{opacity:.65;font-style:normal}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:14px;font:800 15px Archivo,system-ui,sans-serif;background:var(--olive);color:var(--white);margin-top:12px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--olive-dd);border:1.5px solid var(--olive-dd)}
+.btn:disabled{opacity:.4}
+.bar{height:6px;background:rgba(255,251,251,.25);border-radius:9px;overflow:hidden;margin:10px 0 14px}
+.bar i{display:block;height:100%;background:var(--pink-l);transition:width .3s}
+.qhead{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.q{font-size:20px;font-weight:600;line-height:1.35;margin-bottom:14px}
+.q .gap{display:inline-block;min-width:56px;border-bottom:2px solid var(--pink);margin:0 2px}
+.opts{display:grid;gap:8px}
+.opt{border:1.5px solid rgba(84,91,53,.25);background:#fff;border-radius:14px;padding:13px 14px;font:600 16px Archivo,system-ui,sans-serif;color:var(--olive-dd);text-align:left;cursor:pointer}
+.opt.sel{border-color:var(--olive);background:rgba(122,130,79,.1)}
+.opt.ok{border-color:var(--ok);background:rgba(111,138,74,.16)}
+.opt.no{border-color:var(--bad);background:rgba(201,124,121,.18)}
+input.inp{width:100%;font:600 18px Archivo,system-ui,sans-serif;padding:13px 14px;border-radius:14px;border:1.5px solid rgba(84,91,53,.3);color:var(--olive-dd);background:#fff;outline:none}
+input.inp:focus{border-color:var(--olive)}
+.line{min-height:54px;border-bottom:2px dashed rgba(84,91,53,.3);display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 10px;margin-bottom:12px}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.w{border:1.5px solid rgba(84,91,53,.25);background:#fff;border-radius:10px;padding:8px 11px;font:600 16px Archivo,system-ui,sans-serif;color:var(--olive-dd);cursor:pointer}
+.w.used{visibility:hidden}
+.fb{border-radius:14px;padding:11px 14px;margin-top:12px;font-size:15px;line-height:1.4}
+.fb.ok{background:rgba(111,138,74,.16)}
+.fb.no{background:rgba(201,124,121,.2)}
+.big{font-size:56px;font-weight:900;text-align:center;margin:6px 0 0}
+.center{text-align:center}
+.mist{font-size:14px;line-height:1.45;border-top:1px solid rgba(84,91,53,.15);padding:9px 0}
+.mist s{opacity:.55}
+.foot{text-align:center;font-size:12px;opacity:.75;margin-top:18px}
+.foot a{color:var(--white)}
+.hint{font-size:12px;opacity:.6;margin:-6px 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+// ---------- ДАННЫЕ ----------
+// m: выбор (первый вариант — правильный); t: вписать (варианты ответа через /); o: собрать фразу
+const T = {
+A1:[
+{id:'be',t:'to be: am / is / are',ru:'глагол «быть»',
+rule:`В английском нельзя сказать «Я учитель» без глагола — нужен <b>to be</b>.<div class="ex">I <b>am</b> · he / she / it <b>is</b> · we / you / they <b>are</b></div>Отрицание — <b>not</b> после глагола: <i>I'm not, isn't, aren't</i>. Вопрос — меняем местами: <div class="ex"><b>Are</b> you ready? <i>— Ты готов?</i></div>`,
+q:[['m','I ___ from Russia.','am','is','are'],['m','My sister ___ a doctor.','is','am','are'],['m','We ___ at home now.','are','is','am'],['m','___ you hungry?','Are','Is','Am'],['m','It ___ cold today.','is','are','am'],['t','They ___ (not) at school.',"aren't/are not"],['t','He ___ (not) my brother.',"isn't/is not"],['m','___ your parents at work?','Are','Is','Am'],['o','Where is the station?'],['o','I am not tired.']]},
+{id:'art',t:'a / an и множественное число',ru:'артикли и -s',
+rule:`<b>a / an</b> — «один, какой-то», только с исчисляемыми в единственном числе. <b>an</b> — перед гласным <u>звуком</u>: <div class="ex">a cat · a <b>u</b>niversity <i>(звук [ju])</i> · an apple · an <b>h</b>onest man <i>(h не читается)</i></div>Множественное: +s, после s/x/ch/sh — <b>+es</b>, согласная+y → <b>-ies</b>. Есть исключения: <div class="ex">child → children · man → men · woman → women · knife → knives</div>`,
+q:[['m','I have ___ apple.','an','a'],['m','She is ___ teacher.','a','an'],['m',"It's ___ umbrella.",'an','a'],['m','He is ___ honest man.','an','a'],['m','This is ___ university.','a','an'],['t','one child — two ___','children'],['t','one box — three ___','boxes'],['t','one city — two ___','cities'],['m','Two ___ are on the table.','knives','knifes','knive'],['m','There are three ___ in my class.','women','womans','woman']]},
+{id:'have',t:'have got / has got',ru:'у меня есть',
+rule:`«У меня есть» по-английски — <b>I have got</b>. Для he / she / it — <b>has got</b>. <div class="ex">I've got a cat. · She's got blue eyes.</div>Отрицание: <b>haven't got / hasn't got</b>. Вопрос: <div class="ex"><b>Have</b> you got a pen? — Yes, I have. / No, I haven't.</div>`,
+q:[['m','I ___ a cat.','have got','has got'],['m','My brother ___ blue eyes.','has got','have got'],['m','___ you got a car?','Have','Has'],['m','___ she got a bike?','Has','Have'],['t','We ___ (not) a garden.',"haven't got/have not got"],['t','He ___ (not) any money.',"hasn't got/has not got"],['m','Has your dad got a phone? — Yes, he ___.','has','have','is'],['m','Have they got kids? — No, they ___.',"haven't","hasn't","don't"],['o','I have got two sisters.'],['o','Have you got a pen?']]},
+{id:'ps',t:'Present Simple: утверждение',ru:'привычки и факты',
+rule:`Используем для того, что бывает <b>регулярно</b> или <b>всегда верно</b>. Главное правило — у he / she / it глагол получает <b>-s</b>: <div class="ex">I work → she work<b>s</b> · go → go<b>es</b> · watch → watch<b>es</b> · study → stud<b>ies</b> · have → <b>has</b></div>Слова-подсказки: every day, usually, often, on Sundays.`,
+q:[['m','She ___ in Moscow.','lives','live','living'],['m','I ___ coffee every morning.','drink','drinks'],['m','My cat ___ a lot.','sleeps','sleep'],['m','He ___ TV in the evening.','watches','watchs','watch'],['t','Tom ___ (go) to work by bus.','goes'],['t','She ___ (study) English.','studies'],['t','My mum ___ (have) a big family.','has'],['m','They ___ football on Sundays.','play','plays'],['m','The shop ___ at 9.','opens','open'],['o','He works in a bank.']]},
+{id:'psq',t:'Present Simple: отрицание и вопрос',ru:'do / does',
+rule:`Нужен помощник <b>do</b>, а для he / she / it — <b>does</b>. Важно: после does глагол <b>без -s</b>. <div class="ex">I <b>don't</b> like fish. · She <b>doesn't</b> eat meat.<br><b>Do</b> you speak English? · <b>Does</b> he live here?</div>Короткий ответ: <i>Yes, she does. / No, she doesn't.</i>`,
+q:[['m','I ___ like fish.',"don't","doesn't","not"],['m','She ___ eat meat.',"doesn't","don't","isn't"],['m','___ you speak English?','Do','Does','Are'],['m','___ he live here?','Does','Do','Is'],['m','Does she work? — Yes, she ___.','does','do','works'],['t',"He doesn't ___ (play) tennis.",'play'],['t','___ they like pizza?','Do'],['m','Where ___ your sister work?','does','do','is'],['o','Where do you live?'],['o',"She doesn't drink milk."]]},
+{id:'there',t:'there is / there are',ru:'где что находится',
+rule:`Когда говорим, что <b>что-то где-то есть</b>, начинаем с there: <div class="ex">There <b>is</b> a book on the table. <i>(одна вещь, неисчисляемое)</i><br>There <b>are</b> two cats in the garden. <i>(много)</i></div>Вопрос: <b>Is there…? Are there…?</b> Отрицание: <i>there isn't / there aren't</i>.`,
+q:[['m','There ___ a book on the table.','is','are'],['m','There ___ two cats in the garden.','are','is'],['m','There ___ some milk in the fridge.','is','are'],['m','___ there a bank near here?','Is','Are'],['m','Are there any shops? — No, there ___.',"aren't","isn't","are"],['t','There ___ (not) any apples.',"aren't/are not"],['m','How many people ___ there?','are','is'],['m','There ___ a lot of water.','is','are'],['o','There is a park near my house.'],['o','Are there any chairs?']]},
+{id:'can',t:'can / can\'t',ru:'умею, могу',
+rule:`<b>can</b> одинаковый для всех лиц, после него глагол <b>без to</b> и без -s: <div class="ex">I can swim. · She can play the guitar.</div>Отрицание: <b>can't / cannot</b>. Вопрос: <div class="ex"><b>Can</b> you help me? — Yes, I can.</div>`,
+q:[['m','I ___ swim.','can','cans','can to'],['m','She can ___ the guitar.','play','plays','to play'],['m','___ you help me?','Can','Do','Are'],['m','Can he drive? — No, he ___.',"can't","doesn't","isn't"],['t','Birds ___ fly. (могут)','can'],['t','Fish ___ walk. (не могут)',"can't/cannot"],['m','My grandma can ___ three languages.','speak','speaks','speaking'],['m','Can I ___ the window?','open','opening','to open'],['o','Can you cook?'],['o',"I can't see you."]]},
+{id:'poss',t:'my, your, his, her…',ru:'чей?',
+rule:`Притяжательные слова ставим перед существительным: <div class="ex">I → <b>my</b> · you → <b>your</b> · he → <b>his</b> · she → <b>her</b> · it → <b>its</b> · we → <b>our</b> · they → <b>their</b></div>Не путай: <b>its</b> (его/её — о предмете, животном) и <b>it's</b> = it is; <b>their</b> и <b>there</b> (там).`,
+q:[['m','This is my brother. ___ name is Max.','His','Her','Its'],['m','Anna has a dog. ___ dog is small.','Her','His','She'],['m','We love ___ city.','our','we','us'],['m','They live with ___ parents.','their','there','they'],['m','The cat is eating ___ food.','its',"it's",'it'],['m','Is this ___ bag, Kate?','your','you','yours'],['t','I am Tom. ___ surname is Brown.','My'],['t','Mr and Mrs Smith love ___ children.','their'],['m','John and I are friends. ___ school is big.','Our','Their','My'],['o','What is your name?']]},
+{id:'time',t:'in / on / at со временем',ru:'когда?',
+rule:`<div class="ex"><b>at</b> — точное время: at 9 o'clock, at night, at the weekend<br><b>on</b> — дни и даты: on Monday, on 1st May, on Friday evening<br><b>in</b> — месяцы, годы, сезоны, части дня: in May, in 1995, in winter, in the morning</div>Запомни пару: <i>in the evening</i>, но <i>at night</i>.`,
+q:[['m','My birthday is ___ May.','in','on','at'],['m','See you ___ Monday!','on','in','at'],['m','The lesson starts ___ 9 o\'clock.','at','in','on'],['m','I was born ___ 1995.','in','on','at'],['m',"We don't work ___ the weekend.",'at','in','on'],['m',"It's cold ___ winter.",'in','on','at'],['m','The party is ___ 1st January.','on','in','at'],['m','I read ___ the evening.','in','on','at'],['m','Owls hunt ___ night.','at','in','on'],['t',"Let's meet ___ Friday evening.",'on']]},
+{id:'this',t:'this / that / these / those',ru:'этот — тот',
+rule:`<div class="ex"><b>this</b> — этот (рядом, один) · <b>these</b> — эти (рядом, много)<br><b>that</b> — тот (далеко, один) · <b>those</b> — те (далеко, много)</div>Jeans, glasses, trousers всегда во множественном: <i>these jeans</i>.`,
+q:[['m','___ is my phone. (в руке)','This','These','Those'],['m','___ are my shoes. (здесь)','These','This','That'],['m','Look at ___ bird in the sky!','that','those','these'],['m','___ houses over there are old.','Those','That','These'],['m','Is ___ your car over there?','that','those','these'],['m','I like ___ jeans. (на мне)','these','this','those'],['t','___ apple here is red.','This'],['t','___ mountains far away are beautiful.','Those'],['m',"What's ___? (далеко, одна вещь)",'that','those'],['o','Are these your keys?']]}
+],
+A2:[
+{id:'pastreg',t:'Past Simple: правильные глаголы',ru:'вчера, в прошлом году',
+rule:`Законченное действие в прошлом. Правильные глаголы получают <b>-ed</b> — одинаково для всех лиц: <div class="ex">call → call<b>ed</b> · live → live<b>d</b> · study → stud<b>ied</b> · stop → stop<b>ped</b> · plan → plan<b>ned</b></div>Подсказки: yesterday, last week, ago, in 2020.`,
+q:[['m','I ___ my mum yesterday.','called','call','calls'],['m','We ___ in Sochi last summer.','stayed','stay','staied'],['t','She ___ (study) all night.','studied'],['t','He ___ (stop) the car.','stopped'],['t','They ___ (live) in Paris.','lived'],['m','Yesterday the film ___ at 8.','started','starts','start'],['m','I ___ TV last night.','watched','watch','watching'],['t','We ___ (plan) the trip in May.','planned'],['m','She ___ to the radio.','listened','listen','listend'],['o','I played tennis yesterday.']]},
+{id:'pastirr',t:'Past Simple: неправильные глаголы',ru:'went, saw, bought…',
+rule:`Неправильные глаголы просто нужно выучить — вторая форма: <div class="ex">go → <b>went</b> · see → <b>saw</b> · buy → <b>bought</b> · eat → <b>ate</b> · have → <b>had</b> · give → <b>gave</b> · make → <b>made</b> · take → <b>took</b></div>Форма одна для всех: <i>I went, she went, they went</i>.`,
+q:[['t','go → ___','went'],['t','see → ___','saw'],['t','buy → ___','bought'],['t','eat → ___','ate'],['m','Last year we ___ to Italy.','went','goed','go'],['m','I ___ a great film.','saw','seed','seen'],['m','He ___ me a present.','gave','gived','given'],['m','She ___ a cake.','made','maked','make'],['t','I ___ (have) breakfast at 7.','had'],['o','We took a lot of photos.']]},
+{id:'pastq',t:'Past Simple: did, was / were',ru:'отрицание и вопрос',
+rule:`Отрицание и вопрос — с помощником <b>did</b>, а глагол возвращается в <b>начальную форму</b>: <div class="ex">I <b>didn't go</b> out. · <b>Did</b> you <b>see</b> it?</div>Но у глагола to be свои формы: <b>was</b> (I, he, she, it) и <b>were</b> (we, you, they), без did: <div class="ex"><b>Were</b> you at home? — I <b>wasn't</b>.</div>`,
+q:[['m','I ___ go out last night.',"didn't","don't","wasn't"],['m','___ you see the match?','Did','Do','Were'],['m','Did she call? — No, she ___.',"didn't","wasn't","doesn't"],['m',"He didn't ___ the answer.",'know','knew','knows'],['m','I ___ tired yesterday.','was','were','did'],['m','They ___ at the party.','were','was'],['m','___ you at home on Sunday?','Were','Did','Was'],['t','Where ___ you go on holiday?','did'],['t','It ___ (not) easy. (was)',"wasn't/was not"],['o','What did you do yesterday?']]},
+{id:'cont',t:'Present Continuous или Simple',ru:'сейчас или обычно',
+rule:`<b>Present Continuous</b> (am/is/are + -ing) — то, что происходит <b>прямо сейчас</b>: <div class="ex">Look! It <b>is raining</b>. · What <b>are</b> you <b>doing</b>?</div><b>Present Simple</b> — то, что бывает <b>обычно</b>: <div class="ex">I usually <b>walk</b> to work. · Water <b>boils</b> at 100°C.</div>Подсказки: now, at the moment, Look! — Continuous; usually, every day — Simple.`,
+q:[['m','Look! It ___.','is raining','rains','rain'],['m','I usually ___ to work.','walk','am walking'],['m','She ___ a book right now.','is reading','reads'],['m','Water ___ at 100°C.','boils','is boiling'],['m','What ___ you doing?','are','do','is'],['t','Shh! The baby ___ (sleep).',"is sleeping/'s sleeping"],['m','He ___ coffee every day.','drinks','is drinking'],['m','We ___ for the bus at the moment.','are waiting','wait'],['t','They ___ (not/watch) TV now.',"aren't watching/are not watching/'re not watching"],['o','Why are you laughing?']]},
+{id:'future',t:'be going to или will',ru:'планы и решения',
+rule:`<b>be going to</b> — план, решённый заранее, или то, что видно по признакам: <div class="ex">We're <b>going to</b> visit Grandma. <i>(билеты куплены)</i><br>Look at the clouds! It's <b>going to</b> rain.</div><b>will</b> — решение в момент речи, обещание, предположение: <div class="ex">I'm cold. — I'<b>ll</b> close the window. · I think she <b>will</b> like it.</div>`,
+q:[['m','Look at the clouds! It ___ rain.','is going to','will'],['m',"I'm cold. — Wait, I ___ close the window.",'will','am going to'],['m','We ___ visit Grandma next weekend. We bought tickets.','are going to','will'],['m','I think she ___ like the present.','will','is going'],['m','___ you help me, please?','Will','Are'],['t',"I ___ (not) tell anyone, I promise. (will)","won't/will not"],['m','What ___ you going to do?','are','will','do'],['m','Maybe it ___ be sunny tomorrow.','will','is going'],['t','He is ___ to buy a new car.','going'],['o','I am going to learn Spanish.']]},
+{id:'comp',t:'Сравнение: bigger, the biggest',ru:'больше, самый большой',
+rule:`Короткие слова: <b>-er / the -est</b>. Длинные: <b>more / the most</b>. <div class="ex">big → bigger → the biggest · easy → easier → the easiest<br>interesting → more interesting → the most interesting</div>Исключения: <div class="ex">good → <b>better</b> → <b>the best</b> · bad → <b>worse</b> → <b>the worst</b></div>При сравнении — <b>than</b>: taller <b>than</b> me.`,
+q:[['t','big → ___ (сравн.)','bigger'],['t','easy → ___ (сравн.)','easier'],['t','good → ___ (сравн.)','better'],['m','Moscow is ___ than Kislovodsk.','bigger','more big','biggest'],['m','This book is ___ than that one.','more interesting','interestinger','most interesting'],['m',"It's the ___ day of my life!",'best','better','goodest'],['m','Everest is the ___ mountain in the world.','highest','higher','most high'],['m','She is ___ than me.','taller','more tall','tallest'],['t','bad → the ___ (превосх.)','worst'],['o','This is the most beautiful place.']]},
+{id:'some',t:'some / any / much / many',ru:'количество',
+rule:`<b>some</b> — в утверждениях и вежливых просьбах, <b>any</b> — в отрицаниях и вопросах. <div class="ex">There is <b>some</b> milk. · Are there <b>any</b> eggs? · Would you like <b>some</b> tea?</div><b>many</b> — с исчисляемыми (people, eggs), <b>much</b> — с неисчисляемыми (money, time, sugar). <b>a lot of</b> — с любыми.`,
+q:[['m','There is ___ milk.','some','any','many'],['m','Are there ___ eggs?','any','some','much'],['m',"I haven't got ___ money.",'much','many'],['m','How ___ people came?','many','much'],['m','How ___ sugar do you want?','much','many'],['m','We have ___ friends here.','a lot of','much'],['m','Would you like ___ tea?','some','any'],['m',"There aren't ___ chairs.",'any','some'],['t',"I don't have ___ time. (много)",'much'],['o','Have you got any questions?']]},
+{id:'pp',t:'Present Perfect: ever, never, just',ru:'опыт и результат',
+rule:`<b>have / has + третья форма</b> — когда важен опыт или результат, а не время: <div class="ex"><b>Have</b> you ever <b>been</b> to London? · I've never <b>eaten</b> sushi. · She's just <b>left</b>.</div>Если есть точное время в прошлом (yesterday, last year) — нужен Past Simple: <i>I <b>saw</b> this film last year.</i>`,
+q:[['m','Have you ever ___ to London?','been','went','go'],['m','I have never ___ sushi.','eaten','ate','eat'],['m','She ___ just left.','has','have','is'],['m','___ you ever seen a ghost?','Have','Did','Do'],['m','We ___ finished yet.',"haven't","didn't","hasn't"],['t','I have ___ (lose) my keys.','lost'],['t','He has ___ (write) a book.','written'],['m','Have you done it? — Yes, I ___.','have','did','done'],['m','I ___ this film last year.','saw','have seen'],['o','Have you ever been to Japan?']]},
+{id:'must',t:'must / have to / should',ru:'нужно, нельзя, стоит',
+rule:`<div class="ex"><b>must / have to</b> — надо, обязательно<br><b>mustn't</b> — нельзя, запрещено<br><b>don't have to</b> — не обязательно (можно, но не нужно)<br><b>should / shouldn't</b> — стоит / не стоит (совет)</div>После must и should глагол без to; have to меняется: <i>she <b>has</b> to</i>, <i>do you <b>have</b> to…?</i>`,
+q:[['m',"You ___ smoke here. It's forbidden.","mustn't","don't have to"],['m','Tomorrow is Sunday, I ___ get up early.',"don't have to","mustn't"],['m','You look tired. You ___ go to bed.','should',"shouldn't"],['m','She ___ wear a uniform at work.','has to','have to','must to'],['m','You ___ eat so much sugar.',"shouldn't",'should'],['m','Do you ___ work on Saturdays?','have to','must','has to'],['m','Students ___ be quiet in the library.','must',"mustn't"],['t','You ___ worry. (не стоит)',"shouldn't/should not"],['t','He ___ to wear glasses.','has'],['o','You should see a doctor.']]},
+{id:'ing',t:'-ing или to: enjoy doing, want to do',ru:'глагол после глагола',
+rule:`После одних глаголов — <b>-ing</b>: <div class="ex">enjoy, like, love, finish, stop, mind → I enjoy <b>swimming</b>.</div>После других — <b>to + глагол</b>: <div class="ex">want, decide, hope, plan, would like → I want <b>to buy</b> it.</div>`,
+q:[['m','I enjoy ___.','swimming','to swim','swim'],['m','I want ___ a new phone.','to buy','buying','buy'],['m','She likes ___ books.','reading','read'],['m','We decided ___ home.','to stay','staying'],['m','Stop ___! I\'m trying to sleep.','talking','to talk'],['m','He hopes ___ you soon.','to see','seeing'],['m','Do you mind ___ the door?','opening','to open'],['t',"I'd like ___ (go) to Paris.",'to go'],['t','They finished ___ (eat).','eating'],['o','I love dancing with my friends.']]}
+]};
+
+// ---------- ЛОГИКА ----------
+const tg = window.Telegram && Telegram.WebApp; try{tg&&tg.ready();tg&&tg.expand()}catch(e){}
+const app = document.getElementById('app');
+let level = 'A1', topic = null, qs = [], qi = 0, score = 0, mistakes = [], state = null;
+const store = { get(k){try{return JSON.parse(localStorage.getItem('gg-'+k))}catch(e){return null}}, set(k,v){try{localStorage.setItem('gg-'+k,JSON.stringify(v))}catch(e){}} };
+const norm = s => s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.?!,]+$/,'').replace(/\s+/g,' ').trim();
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]} return a };
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const gapify = s => esc(s).replace('___','<span class="gap">&nbsp;</span>');
+const starsFor = best => best==null ? '' : '★'.repeat(best>=9?3:best>=7?2:best>=5?1:0)+'☆'.repeat(3-(best>=9?3:best>=7?2:best>=5?1:0));
+const haptic = t => { try{tg&&tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred(t)}catch(e){} };
+
+function home(){
+  topic=null; scrollTo(0,0);
+  const list = T[level].map((x,i)=>{const b=store.get(x.id);return `<div class="card topic" data-t="${i}"><div class="num">${i+1}</div><div><h3>${x.t}</h3><p>${x.ru}${b!=null?` · лучший: ${b}/10`:''}</p></div><div class="stars">${starsFor(b)}</div></div>`}).join('');
+  app.innerHTML = `<header><div class="logo">Grammar<span>Gym</span></div><div class="tag">тренажёры по грамматике · английский без занудства</div></header>
+  <div class="lv"><button class="${level=='A1'?'on':''}" data-l="A1">A1 · СТАРТ</button><button class="${level=='A2'?'on':''}" data-l="A2">A2 · ДАЛЬШЕ</button></div>
+  ${list}<div class="foot">IrisSchoolbyIrene · <a href="https://t.me/IrisSchoolGamesBot">Iris Bot</a></div>`;
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{level=b.dataset.l;home()});
+  app.querySelectorAll('[data-t]').forEach(c=>c.onclick=()=>intro(T[level][+c.dataset.t]));
+}
+function intro(t){
+  topic=t; scrollTo(0,0);
+  app.innerHTML = `<button class="back" id="bk">← все темы</button>
+  <div class="card"><div class="qhead">${level} · правило</div><h2>${t.t}</h2><div class="sub">${t.ru}</div><div class="rule">${t.rule}</div>
+  <button class="btn" id="go">Начать · 10 заданий</button></div>`;
+  bk.onclick=home; go.onclick=start;
+}
+function start(){ qs=shuffle(topic.q); qi=0; score=0; mistakes=[]; ask(); }
+function ask(){
+  scrollTo(0,0);
+  const q=qs[qi], kind=q[0]; state={kind,done:false,pick:null,line:[]};
+  let body='', head={m:'выбери ответ',t:'впиши ответ',o:'собери фразу'}[kind];
+  if(kind=='m'){ body=`<div class="q">${gapify(q[1])}</div><div class="opts">${shuffle(q.slice(2)).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`; }
+  if(kind=='t'){ body=`<div class="q">${gapify(q[1])}</div><input class="inp" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="твой ответ">`; }
+  if(kind=='o'){ const words=q[1].split(' '); state.words=shuffle(words.map((w,i)=>({w,i}))); body=`<div class="line" id="line"></div><div class="pool" id="pool">${state.words.map((x,k)=>`<button class="w" data-k="${k}">${esc(x.w)}</button>`).join('')}</div>`; }
+  app.innerHTML = `<button class="back" id="bk">← выйти</button><div class="bar"><i style="width:${qi*10}%"></i></div>
+  <div class="card"><div class="qhead">${qi+1} / 10 · ${head}</div>${body}<div id="fb"></div><button class="btn" id="chk" ${kind=='t'?'':'disabled'}>Проверить</button></div>`;
+  bk.onclick=()=>intro(topic);
+  if(kind=='m') app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(state.done)return; app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); state.pick=b.dataset.o; chk.disabled=false; });
+  if(kind=='t'){ inp.focus(); inp.onkeydown=e=>{if(e.key=='Enter')chk.click()}; }
+  if(kind=='o') app.querySelectorAll('.w').forEach(b=>b.onclick=()=>{ if(state.done)return; state.line.push(+b.dataset.k); b.classList.add('used'); drawLine(); });
+  chk.onclick=()=> state.done ? next() : check();
+}
+function drawLine(){
+  line.innerHTML = state.line.map((k,p)=>`<button class="w" data-p="${p}">${esc(state.words[k].w)}</button>`).join('');
+  line.querySelectorAll('.w').forEach(b=>b.onclick=()=>{ if(state.done)return; const k=state.line.splice(+b.dataset.p,1)[0]; pool.querySelector(`[data-k="${k}"]`).classList.remove('used'); drawLine(); });
+  chk.disabled = state.line.length!==state.words.length;
+}
+function check(){
+  const q=qs[qi]; let given='', right='', ok=false;
+  if(state.kind=='m'){ given=state.pick; right=q[2]; ok=given===right;
+    app.querySelectorAll('.opt').forEach(b=>{ if(b.dataset.o===right)b.classList.add('ok'); else if(b.dataset.o===given)b.classList.add('no'); }); }
+  if(state.kind=='t'){ given=inp.value; const alts=q[2].split('/'); right=alts[0]; ok=given.trim()!=='' && alts.some(a=>norm(a)===norm(given)); inp.readOnly=true; inp.style.borderColor=ok?'var(--ok)':'var(--bad)'; }
+  if(state.kind=='o'){ given=state.line.map(k=>state.words[k].w).join(' '); right=q[1]; ok=norm(given)===norm(right); }
+  if(state.kind=='t' && !given.trim()){ inp.readOnly=false; inp.focus(); return; }
+  state.done=true; if(ok){score++;haptic('success')} else {haptic('error'); mistakes.push({q:q[1],given,right});}
+  const prompt = state.kind=='o' ? '' : ` <b>${esc(q[1].replace('___',right))}</b>`;
+  fb.innerHTML = ok ? `<div class="fb ok">Верно!${state.kind=='o'?'':' 👏'}</div>` : `<div class="fb no">Правильно: ${state.kind=='o'?`<b>${esc(right)}</b>`:prompt}</div>`;
+  chk.textContent = qi<9 ? 'Дальше' : 'Результат';
+}
+function next(){ qi++; qi<10 ? ask() : finish(); }
+function finish(){
+  scrollTo(0,0);
+  const best=store.get(topic.id); if(best==null||score>best) store.set(topic.id,score);
+  const msg = score==10?'Идеально! Тема твоя.':score>=8?'Очень хорошо!':score>=5?'Неплохо — ещё один круг, и будет отлично.':'Перечитай правило и попробуй снова — получится.';
+  const idx=T[level].indexOf(topic), nxt=T[level][idx+1];
+  app.innerHTML = `<div class="bar"><i style="width:100%"></i></div><div class="card center"><div class="qhead">${topic.t}</div><div class="big">${score}/10</div><div class="stars" style="font-size:26px;margin:4px 0 6px">${starsFor(score)}</div><p>${msg}</p>
+  ${mistakes.length?`<div style="text-align:left;margin-top:10px"><div class="qhead">Работа над ошибками</div>${mistakes.map(m=>`<div class="mist">${m.q.includes('___')?esc(m.q).replace('___','<b>'+esc(m.right)+'</b>'):'<b>'+esc(m.right)+'</b>'}<br><s>${esc(m.given||'—')}</s></div>`).join('')}</div>`:''}
+  <button class="btn" id="again">Ещё раз</button>${nxt?`<button class="btn ghost" id="nx">Следующая тема →</button>`:''}<button class="btn ghost" id="hm">Все темы</button></div>`;
+  again.onclick=start; hm.onclick=home; if(nxt) nx.onclick=()=>intro(nxt);
+}
+home();
+</script>
+</body>
+</html>
